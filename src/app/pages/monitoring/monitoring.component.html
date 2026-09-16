@@ -1,8 +1,82 @@
-<header class="page-header">
-  <h1>Monitoramento</h1>
-  <p>Acompanhe quem está digitando agora em tempo real.</p>
+<header class="page-header with-actions">
+  <div>
+    <h1>Monitoramento</h1>
+    <p>Acompanhe quem está digitando agora em tempo real.</p>
+  </div>
+  <div class="header-status">
+    <span class="living-dot" [class.active]="activeCount() > 0"></span>
+    <span>{{ activeCount() }} ativo(s) agora</span>
+  </div>
 </header>
 
-<mat-card appearance="outlined" class="placeholder-card">
-  <mat-card-content>Em construção — feature F-8.</mat-card-content>
-</mat-card>
+@if (loading()) {
+  <div class="loading-box">
+    <mat-spinner diameter="32" />
+  </div>
+} @else if (loadError()) {
+  <mat-card appearance="outlined" class="error-card">
+    <mat-card-content>
+      <mat-icon color="warn">error</mat-icon>
+      <span>Não foi possível obter as sessões.</span>
+      <button mat-stroked-button (click)="load()">Tentar novamente</button>
+    </mat-card-content>
+  </mat-card>
+} @else if (sessions().length === 0) {
+  <mat-card appearance="outlined" class="empty-card">
+    <mat-card-content>
+      <mat-icon>sensors_off</mat-icon>
+      <p>Nenhuma sessão ativa no momento.</p>
+      <p class="hint">Os alunos conectados às máquinas com o DactiloKids aparecerão aqui.</p>
+    </mat-card-content>
+  </mat-card>
+} @else {
+  <div class="monitor-toolbar">
+    <span class="updated-at">Atualizado às {{ lastUpdate() }}</span>
+    <button mat-stroked-button (click)="load()">
+      <mat-icon>refresh</mat-icon>
+      Atualizar agora
+    </button>
+  </div>
+
+  <div class="sessions-grid">
+    @for (session of sessions(); track session.id) {
+      <mat-card appearance="outlined" class="session-card" [class.paused]="session.status === 'paused'">
+        <div class="session-head">
+          <span class="status-dot" [class.active]="session.status === 'active'"></span>
+          <span class="status-text">{{ session.status === 'active' ? 'Digitando agora' : 'Pausada' }}</span>
+          <span class="time-active">{{ formatActive(session.startedAt) }}</span>
+        </div>
+
+        <div class="session-body">
+          <div class="session-student">
+            <span class="avatar">{{ initial(session.studentName) }}</span>
+            <div>
+              <strong>{{ session.studentName }}</strong>
+              <span class="class-name">{{ session.className }}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="session-stats">
+          <div class="stat">
+            <span class="stat-value">{{ session.ppm }}</span>
+            <span class="stat-label">PPM</span>
+          </div>
+          <div class="stat">
+            <span class="stat-value">{{ session.accuracy }}%</span>
+            <span class="stat-label">Precisão</span>
+          </div>
+          <div class="stat combo">
+            <span class="stat-value">{{ session.combo }}<small>x</small></span>
+            <span class="stat-label">Combo</span>
+          </div>
+        </div>
+
+        <div class="session-foot">
+          <span class="mode-chip">⌨️ {{ session.mode }}</span>
+          <span class="key-cap" title="Última tecla">{{ session.lastKey }}</span>
+        </div>
+      </mat-card>
+    }
+  </div>
+}

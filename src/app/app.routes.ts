@@ -1,8 +1,10 @@
 import { Routes } from '@angular/router';
+import { authGuard } from './guards/auth.guard';
 
 export const routes: Routes = [
   {
     path: '',
+    canActivate: [authGuard],
     loadComponent: () =>
       import('./shell/shell.component').then((m) => m.ShellComponent),
     children: [
@@ -64,6 +66,12 @@ export const routes: Routes = [
           ),
       },
     ],
+  },
+  {
+    path: 'login',
+    title: 'Entrar',
+    loadComponent: () =>
+      import('./pages/login/login.component').then((m) => m.LoginComponent),
   },
   { path: '**', redirectTo: 'dashboard' },
 ];

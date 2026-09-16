@@ -31,6 +31,7 @@ interface NavItem {
 })
 export class ShellComponent {
   protected readonly authService = inject(AuthService);
+  private readonly router = inject(Router);
 
   protected readonly navItems: NavItem[] = [
     { route: '/dashboard', label: 'Dashboard', icon: 'dashboard' },
@@ -46,8 +47,7 @@ export class ShellComponent {
   protected readonly pageTitle = signal('DactiloKids Admin');
 
   constructor() {
-    const router = inject(Router);
-    router.events
+    this.router.events
       .pipe(filter((event) => event instanceof ActivationStart))
       .subscribe((event) => {
         const title = (event as ActivationStart).snapshot.title;
@@ -57,5 +57,10 @@ export class ShellComponent {
 
   protected toggleDrawer(): void {
     this.drawerOpened.update((value) => !value);
+  }
+
+  protected logout(): void {
+    this.authService.logout();
+    this.router.navigate(['/login']);
   }
 }

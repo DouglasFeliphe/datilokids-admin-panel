@@ -1,0 +1,77 @@
+<div class="login-page">
+  <mat-card appearance="outlined" class="login-card">
+    <mat-card-header class="login-header">
+      <span class="login-mark">⌨️</span>
+      <mat-card-title>DactiloKids Admin</mat-card-title>
+      <mat-card-subtitle>Acesso do Professor</mat-card-subtitle>
+    </mat-card-header>
+
+    <mat-card-content>
+      <form [formGroup]="form" (ngSubmit)="submit()" class="login-form">
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>E-mail</mat-label>
+          <input
+            matInput
+            type="email"
+            formControlName="email"
+            placeholder="prof@dactilokids.com"
+            autocomplete="email"
+          />
+          <mat-icon matPrefix>mail</mat-icon>
+          @if (form.controls.email.hasError('required')) {
+            <mat-error>Informe o e-mail.</mat-error>
+          }
+          @if (form.controls.email.hasError('email')) {
+            <mat-error>E-mail inválido.</mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Senha</mat-label>
+          <input
+            matInput
+            [type]="hidePassword() ? 'password' : 'text'"
+            formControlName="password"
+            autocomplete="current-password"
+          />
+          <button
+            mat-icon-button
+            matSuffix
+            type="button"
+            (click)="hidePassword.update((v) => !v)"
+            [attr.aria-label]="hidePassword() ? 'Mostrar senha' : 'Ocultar senha'"
+          >
+            <mat-icon>{{ hidePassword() ? 'visibility_off' : 'visibility' }}</mat-icon>
+          </button>
+          @if (form.controls.password.hasError('required')) {
+            <mat-error>Informe a senha.</mat-error>
+          }
+        </mat-form-field>
+
+        @if (errorMessage()) {
+          <mat-error class="login-error">{{ errorMessage() }}</mat-error>
+        }
+
+        <button
+          mat-flat-button
+          color="primary"
+          type="submit"
+          class="full-width"
+          [disabled]="form.invalid || loading()"
+        >
+          @if (loading()) {
+            <mat-spinner diameter="20" />
+          } @else {
+            Entrar
+          }
+        </button>
+      </form>
+    </mat-card-content>
+
+    <mat-card-footer class="login-footer">
+      <span>Demo: </span><code>prof@dactilokids.com</code>
+      <span>/</span>
+      <code>admin123</code>
+    </mat-card-footer>
+  </mat-card>
+</div>

@@ -43,6 +43,14 @@
             <mat-icon>account_circle</mat-icon>
             <span>{{ user.name }}</span>
           </div>
+          <button
+            mat-icon-button
+            (click)="logout()"
+            aria-label="Sair do painel"
+            title="Sair"
+          >
+            <mat-icon>logout</mat-icon>
+          </button>
         }
       </mat-toolbar>
 

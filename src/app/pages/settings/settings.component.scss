@@ -1,0 +1,66 @@
+.settings-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 16px;
+  max-width: 1080px;
+}
+
+.settings-card {
+  mat-card-header {
+    mat-card-avatar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: color-mix(in srgb, var(--mat-sys-primary) 14%, transparent);
+      color: var(--mat-sys-primary);
+    }
+  }
+}
+
+.toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 8px 0;
+
+  div {
+    display: flex;
+    flex-direction: column;
+
+    strong {
+      font-size: 14px;
+    }
+
+    span {
+      font-size: 12px;
+      opacity: 0.7;
+    }
+  }
+}
+
+.full-width {
+  width: 100%;
+}
+
+.hint {
+  font-size: 12px;
+  opacity: 0.7;
+  margin: 4px 0 0;
+}
+
+.password-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 8px 0 4px;
+}
+
+.password-message {
+  display: block;
+  font-size: 13px;
+}
+
+.password-actions {
+  padding-bottom: 16px;
+}

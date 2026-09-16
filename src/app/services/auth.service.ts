@@ -50,6 +50,10 @@ export class AuthService {
     return this.sessionSignal() !== null;
   }
 
+  updateStoredUser(user: User): void {
+    this.persist(user);
+  }
+
   private persist(user: User): void {
     localStorage.setItem(SESSION_KEY, JSON.stringify(user));
     this.sessionSignal.set(user);

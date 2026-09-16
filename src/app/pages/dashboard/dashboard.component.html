@@ -1,8 +1,115 @@
 <header class="page-header">
   <h1>Dashboard</h1>
-  <p>Visão geral da escola, turmas e atividade recente.</p>
+  <p>Visão geral da escola, das turmas e da atividade recente.</p>
 </header>
 
-<mat-card appearance="outlined" class="placeholder-card">
-  <mat-card-content>Em construção — feature F-3.</mat-card-content>
-</mat-card>
+@if (loading()) {
+  <div class="loading-box">
+    <mat-spinner diameter="32" />
+  </div>
+} @else if (loadError()) {
+  <mat-card appearance="outlined" class="error-card">
+    <mat-card-content>
+      <mat-icon color="warn">error</mat-icon>
+      <span>Não foi possível carregar os dados do painel. Verifique se o servidor mock está ativo.</span>
+      <button mat-stroked-button (click)="load()">Tentar novamente</button>
+    </mat-card-content>
+  </mat-card>
+} @else {
+  <div class="kpi-grid">
+    <mat-card appearance="outlined" class="kpi-card">
+      <mat-icon class="kpi-icon" color="primary">monitor_heart</mat-icon>
+      <div class="kpi-info">
+        <span class="kpi-value">{{ kpis().activeNow }}</span>
+        <span class="kpi-label">Alunos ativos agora</span>
+      </div>
+    </mat-card>
+
+    <mat-card appearance="outlined" class="kpi-card">
+      <mat-icon class="kpi-icon" color="accent">groups</mat-icon>
+      <div class="kpi-info">
+        <span class="kpi-value">{{ kpis().students }}</span>
+        <span class="kpi-label">Alunos cadastrados</span>
+      </div>
+    </mat-card>
+
+    <mat-card appearance="outlined" class="kpi-card">
+      <mat-icon class="kpi-icon accent2">speed</mat-icon>
+      <div class="kpi-info">
+        <span class="kpi-value">{{ kpis().avgPpm }} <small>PPM</small></span>
+        <span class="kpi-label">Velocidade média (últimas avaliações)</span>
+      </div>
+    </mat-card>
+
+    <mat-card appearance="outlined" class="kpi-card">
+      <mat-icon class="kpi-icon accent3">track_changes</mat-icon>
+      <div class="kpi-info">
+        <span class="kpi-value">{{ kpis().avgAccuracy }}<small>%</small></span>
+        <span class="kpi-label">Precisão média (últimas avaliações)</span>
+      </div>
+    </mat-card>
+  </div>
+
+  <div class="dashboard-grid">
+    <mat-card appearance="outlined" class="chart-card">
+      <mat-card-header>
+        <mat-card-title>Atividade semanal</mat-card-title>
+        <mat-card-subtitle>Avaliações registradas por dia</mat-card-subtitle>
+      </mat-card-header>
+      <mat-card-content>
+        @if (weekBars().length > 0) {
+          <div class="bar-chart">
+            @for (day of weekBars(); track day.label) {
+              <div class="bar-col">
+                <span class="bar-value">{{ day.count > 0 ? day.count : '' }}</span>
+                <div class="bar-track">
+                  <div
+                    class="bar-fill"
+                    [style.height.%]="barPercent(day.count)"
+                  ></div>
+                </div>
+                <span class="bar-label">{{ day.label }}</span>
+              </div>
+            }
+          </div>
+        } @else {
+          <p class="empty-text">Sem registros na última semana.</p>
+        }
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card appearance="outlined" class="recent-card">
+      <mat-card-header>
+        <mat-card-title>Atividades recentes</mat-card-title>
+        <mat-card-subtitle>Últimas não avaliações e treinos</mat-card-subtitle>
+      </mat-card-header>
+      <mat-card-content>
+        @if (latestMedal(); as medal) {
+          <div class="medal-highlight">
+            <span class="medal-emoji">{{ medal.emoji }}</span>
+            <div>
+              <strong>{{ medal.title }}</strong>
+              <span>{{ medal.subtitle }}</span>
+            </div>
+          </div>
+        }
+
+        <mat-list>
+          @for (item of recent(); track item.id) {
+            <mat-list-item>
+              <mat-icon matListItemIcon>edit_calendar</mat-icon>
+              <div matListItemTitle>{{ item.studentName }}</div>
+              <div matListItemLine>{{ item.mode }} · {{ item.date | date: 'dd/MM/yyyy' }}</div>
+              <div matListItemMeta>
+                <span class="meta-ppm">{{ item.ppm }} PPM</span>
+                <span class="meta-grade" [class.good]="gradeValue(item) >= 9" [class.mid]="gradeValue(item) >= 7.5 && gradeValue(item) < 9">
+                  Nota {{ item.grade }}
+                </span>
+              </div>
+            </mat-list-item>
+          }
+        </mat-list>
+      </mat-card-content>
+    </mat-card>
+  </div>
+}

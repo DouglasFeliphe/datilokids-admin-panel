@@ -1,0 +1,54 @@
+<div class="shell-container">
+  <mat-sidenav-container class="shell-sidenav-container">
+    <mat-sidenav
+      [opened]="drawerOpened()"
+      mode="side"
+      class="shell-sidenav"
+      fixedInViewport
+    >
+      <div class="brand">
+        <span class="brand-mark">⌨️</span>
+        <div class="brand-text">
+          <strong>DactiloKids</strong>
+          <small>Painel do Professor</small>
+        </div>
+      </div>
+
+      <mat-nav-list>
+        @for (item of navItems; track item.route) {
+          <a
+            mat-list-item
+            [routerLink]="item.route"
+            routerLinkActive
+            #rla="routerLinkActive"
+            [class.is-active]="rla.isActive"
+            class="nav-item"
+          >
+            <mat-icon matListItemIcon>{{ item.icon }}</mat-icon>
+            <span matListItemTitle>{{ item.label }}</span>
+          </a>
+        }
+      </mat-nav-list>
+    </mat-sidenav>
+
+    <mat-sidenav-content class="shell-content">
+      <mat-toolbar color="primary" class="shell-toolbar">
+        <button mat-icon-button (click)="toggleDrawer()" aria-label="Alternar menu">
+          <mat-icon>menu</mat-icon>
+        </button>
+        <span class="page-title">{{ pageTitle() }}</span>
+        <span class="toolbar-spacer"></span>
+        @if (authService.currentUser(); as user) {
+          <div class="user-chip">
+            <mat-icon>account_circle</mat-icon>
+            <span>{{ user.name }}</span>
+          </div>
+        }
+      </mat-toolbar>
+
+      <main class="shell-main">
+        <router-outlet />
+      </main>
+    </mat-sidenav-content>
+  </mat-sidenav-container>
+</div>

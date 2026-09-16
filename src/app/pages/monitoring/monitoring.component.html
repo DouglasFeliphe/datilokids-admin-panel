@@ -73,7 +73,9 @@
         </div>
 
         <div class="session-foot">
-          <span class="mode-chip">⌨️ {{ session.mode }}</span>
+          <span class="mode-chip" [class]="'mode-chip ' + modeColor(session.mode)">
+            {{ session.mode }}
+          </span>
           <span class="key-cap" title="Última tecla">{{ session.lastKey }}</span>
         </div>
       </mat-card>

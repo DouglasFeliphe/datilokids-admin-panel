@@ -32,8 +32,14 @@
   flex-direction: column;
   line-height: 1.2;
 
-  strong {
-    font-size: 16px;
+  .brand-name {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+    background: linear-gradient(90deg, #6366f1 0%, #8b5cf6 50%, #ec4899 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
   }
 
   small {

@@ -7,6 +7,7 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatSlideToggleModule } from '@angular/material/slide-toggle';
 import { MissionsService } from '../../services/missions.service';
 import { MissionEditDialogComponent } from './mission-edit-dialog.component';
+import { missionKeyColor } from '../../core/utils/mode-colors';
 import type { Mission } from '../../models';
 
 @Component({
@@ -29,6 +30,7 @@ export class MissionsComponent {
   protected readonly loadError = signal(false);
   protected readonly missions = signal<Mission[]>([]);
   protected readonly saving = signal<Set<number>>(new Set());
+  protected readonly missionKeyColor = missionKeyColor;
 
   constructor() {
     this.load();

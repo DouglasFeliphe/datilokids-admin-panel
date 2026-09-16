@@ -157,7 +157,11 @@
                 <tr>
                   <td class="student-name">{{ item.studentName }}</td>
                   <td>{{ className(item.classId) }}</td>
-                  <td>{{ item.mode }}</td>
+                  <td>
+                    <span class="mode-badge" [class]="'mode-badge ' + modeColor(item.mode)">
+                      {{ item.mode }}
+                    </span>
+                  </td>
                   <td>
                     <span class="badge" [class.eval]="item.mode === 'Avaliação'">
                       {{ item.mode === 'Avaliação' ? 'Avaliação' : 'Treino' }}

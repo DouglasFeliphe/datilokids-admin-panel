@@ -1,5 +1,9 @@
 @use '@angular/material' as mat;
 
+// ---------------------------------------------------------------------------
+// Tema base do Material (M3). Os valores de marca do DactiloKids são aplicados
+// em seguida via CSS variables, garantindo as cores exatas do jogo.
+// ---------------------------------------------------------------------------
 html {
   height: 100%;
   color-scheme: light;
@@ -30,10 +34,190 @@ html.dark-theme {
   );
 }
 
+// ---------------------------------------------------------------------------
+// Paleta da marca DactiloKids (extraída do jogo Electron)
+// Índigo (primário) · Roxo (secundário) · Rosa (terciário)
+// ---------------------------------------------------------------------------
+html:not(.dark-theme) {
+  --mat-sys-primary: #4f46e5;
+  --mat-sys-on-primary: #ffffff;
+  --mat-sys-primary-container: #e0e7ff;
+  --mat-sys-on-primary-container: #312e81;
+
+  --mat-sys-secondary: #7c3aed;
+  --mat-sys-on-secondary: #ffffff;
+  --mat-sys-secondary-container: #ede9fe;
+  --mat-sys-on-secondary-container: #4c1d95;
+
+  --mat-sys-tertiary: #db2777;
+  --mat-sys-on-tertiary: #ffffff;
+  --mat-sys-tertiary-container: #fce7f3;
+  --mat-sys-on-tertiary-container: #831843;
+}
+
+html.dark-theme {
+  --mat-sys-primary: #818cf8;
+  --mat-sys-on-primary: #13133d;
+  --mat-sys-primary-container: #3730a3;
+  --mat-sys-on-primary-container: #c7d2fe;
+
+  --mat-sys-secondary: #a78bfa;
+  --mat-sys-on-secondary: #2a1a4a;
+  --mat-sys-secondary-container: #4c1d95;
+  --mat-sys-on-secondary-container: #ede9fe;
+
+  --mat-sys-tertiary: #f472b6;
+  --mat-sys-on-tertiary: #4a0b2d;
+  --mat-sys-tertiary-container: #831843;
+  --mat-sys-on-tertiary-container: #fce7f3;
+}
+
+// ---------------------------------------------------------------------------
+// Tipografia da marca: Lexend (corpo) + Fredoka (títulos)
+// ---------------------------------------------------------------------------
 body {
   background-color: var(--mat-sys-surface);
   color: var(--mat-sys-on-surface);
   font: var(--mat-sys-body-medium);
+  font-family: 'Lexend', 'Roboto', sans-serif;
   margin: 0;
   height: 100%;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.mat-card-title,
+.mat-dialog-title {
+  font-family: 'Fredoka', 'Lexend', sans-serif;
+  letter-spacing: 0.01em;
+}
+
+// ---------------------------------------------------------------------------
+// Cores por modo/missão (mesmas do jogo):
+// Letras=âmbar · Super Shift=rosa · Espaço=sky · Acentos=esmeralda ·
+// Fluida=índigo · Avaliação=roxo
+// ---------------------------------------------------------------------------
+.mode-badge,
+.mode-dot,
+.mode-chip,
+.mission-icon.tint {
+  --mode-color-text: #475569;
+  --mode-color-bg: rgb(100 116 139 / 0.14);
+
+  &:not(.neutral) {
+    &.amber {
+      --mode-color-text: #b45309;
+      --mode-color-bg: rgb(245 158 11 / 0.16);
+    }
+
+    &.pink {
+      --mode-color-text: #be185d;
+      --mode-color-bg: rgb(236 72 153 / 0.16);
+    }
+
+    &.sky {
+      --mode-color-text: #0369a1;
+      --mode-color-bg: rgb(56 189 248 / 0.16);
+    }
+
+    &.emerald {
+      --mode-color-text: #047857;
+      --mode-color-bg: rgb(16 185 129 / 0.16);
+    }
+
+    &.indigo {
+      --mode-color-text: #4338ca;
+      --mode-color-bg: rgb(99 102 241 / 0.16);
+    }
+
+    &.violet {
+      --mode-color-text: #6d28d9;
+      --mode-color-bg: rgb(139 92 246 / 0.16);
+    }
+  }
+
+  &.neutral {
+    --mode-color-text: #475569;
+    --mode-color-bg: rgb(100 116 139 / 0.14);
+  }
+}
+
+html.dark-theme {
+  .mode-badge,
+  .mode-dot,
+  .mode-chip,
+  .mission-icon.tint {
+    &:not(.neutral) {
+      &.amber {
+        --mode-color-text: #fbbf24;
+        --mode-color-bg: rgb(245 158 11 / 0.18);
+      }
+
+      &.pink {
+        --mode-color-text: #f472b6;
+        --mode-color-bg: rgb(236 72 153 / 0.18);
+      }
+
+      &.sky {
+        --mode-color-text: #38bdf8;
+        --mode-color-bg: rgb(56 189 248 / 0.18);
+      }
+
+      &.emerald {
+        --mode-color-text: #34d399;
+        --mode-color-bg: rgb(16 185 129 / 0.18);
+      }
+
+      &.indigo {
+        --mode-color-text: #818cf8;
+        --mode-color-bg: rgb(99 102 241 / 0.18);
+      }
+
+      &.violet {
+        --mode-color-text: #a78bfa;
+        --mode-color-bg: rgb(139 92 246 / 0.18);
+      }
+    }
+
+    &.neutral {
+      --mode-color-text: #94a3b8;
+      --mode-color-bg: rgb(100 116 139 / 0.14);
+    }
+  }
+}
+
+.mode-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 999px;
+  color: var(--mode-color-text);
+  background: var(--mode-color-bg);
+  white-space: nowrap;
+
+  &::before {
+    content: '';
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: currentColor;
+    flex-shrink: 0;
+  }
+}
+
+.mode-dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--mode-color-text);
+  flex-shrink: 0;
+  vertical-align: middle;
 }

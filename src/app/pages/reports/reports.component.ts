@@ -13,6 +13,7 @@ import { MatSelectModule } from '@angular/material/select';
 import { MatInputModule } from '@angular/material/input';
 import { EvolutionChartComponent, ChartPoint } from '../../core/components/evolution-chart.component';
 import { ConfirmDialogComponent } from '../../core/components/confirm-dialog.component';
+import { modeColor } from '../../core/utils/mode-colors';
 import { AssessmentsService } from '../../services/assessments.service';
 import { StudentsService } from '../../services/students.service';
 import { ClassesService } from '../../services/classes.service';
@@ -82,6 +83,8 @@ export class ReportsComponent {
     from: [null as string | null],
     to: [null as string | null],
   });
+
+  protected readonly modeColor = modeColor;
 
   constructor() {
     this.form.valueChanges.subscribe((value) => {

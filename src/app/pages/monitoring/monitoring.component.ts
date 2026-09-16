@@ -6,6 +6,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { SessionsService } from '../../services/sessions.service';
+import { modeColor } from '../../core/utils/mode-colors';
 import type { Session } from '../../models';
 
 const POLLING_INTERVAL_MS = 5000;
@@ -29,6 +30,7 @@ export class MonitoringComponent implements OnDestroy {
   protected readonly loadError = signal(false);
   protected readonly sessions = signal<Session[]>([]);
   protected readonly lastUpdate = signal('—');
+  protected readonly modeColor = modeColor;
 
   constructor() {
     this.pollSubscription.add(

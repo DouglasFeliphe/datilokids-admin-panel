@@ -29,7 +29,9 @@
     @for (mission of missions(); track mission.id) {
       <mat-card appearance="outlined" class="mission-card" [class.disabled]="!mission.enabled">
         <div class="mission-main">
-          <span class="mission-icon">{{ mission.icon }}</span>
+          <span class="mission-icon tint" [class]="'mission-icon tint ' + missionKeyColor(mission.key)">
+            {{ mission.icon }}
+          </span>
           <div class="mission-info">
             <div class="mission-title-row">
               <h3>{{ mission.name }}</h3>

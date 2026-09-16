@@ -21,9 +21,13 @@
   padding-top: 24px;
 
   mat-card-title {
-    font-size: 22px;
+    font-size: 24px;
     font-weight: 700;
     margin-top: 8px;
+    background: linear-gradient(90deg, #6366f1 0%, #8b5cf6 50%, #ec4899 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
   }
 
   mat-card-subtitle {

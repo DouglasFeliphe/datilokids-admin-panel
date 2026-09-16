@@ -9,6 +9,7 @@ import { MatListModule } from '@angular/material/list';
 import { AssessmentsService } from '../../services/assessments.service';
 import { SessionsService } from '../../services/sessions.service';
 import { StudentsService } from '../../services/students.service';
+import { modeColor } from '../../core/utils/mode-colors';
 import type { Assessment } from '../../models';
 
 interface Kpis {
@@ -51,6 +52,7 @@ export class DashboardComponent {
   });
   protected readonly weekBars = signal<WeekBar[]>([]);
   protected readonly recent = signal<Assessment[]>([]);
+  protected readonly modeColor = modeColor;
   protected readonly latestMedal = signal<{
     emoji: string;
     title: string;

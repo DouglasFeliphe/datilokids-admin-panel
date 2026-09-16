@@ -99,7 +99,13 @@
             <mat-list-item>
               <mat-icon matListItemIcon>edit_calendar</mat-icon>
               <div matListItemTitle>{{ item.studentName }}</div>
-              <div matListItemLine>{{ item.mode }} · {{ item.date | date: 'dd/MM/yyyy' }}</div>
+              <div matListItemLine>
+                  <span class="recent-mode-line">
+                    <span class="mode-dot" [class]="modeColor(item.mode)"></span>
+                    {{ item.mode }}
+                  </span>
+                  · {{ item.date | date: 'dd/MM/yyyy' }}
+                </div>
               <div matListItemMeta>
                 <span class="meta-ppm">{{ item.ppm }} PPM</span>
                 <span class="meta-grade" [class.good]="gradeValue(item) >= 9" [class.mid]="gradeValue(item) >= 7.5 && gradeValue(item) < 9">

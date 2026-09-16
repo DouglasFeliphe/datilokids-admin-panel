@@ -233,7 +233,8 @@
   font-weight: 600;
   padding: 4px 10px;
   border-radius: 999px;
-  background: var(--mat-sys-surface-container-high);
+  color: var(--mode-color-text);
+  background: var(--mode-color-bg);
 }
 
 .key-cap {

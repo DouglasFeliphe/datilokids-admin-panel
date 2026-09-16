@@ -155,6 +155,20 @@ Status ao fim de cada feature é atualizado aqui (`[x]` = concluída, `[~]` = em
 
 ---
 
+### [x] F-10 · Tema da marca DactiloKids
+- [x] Paleta extraída do jogo Electron aplicada sobre o Material (M3):
+  índigo primário `#4f46e5`/`#6366f1`, roxo secundário `#7c3aed`/`#8b5cf6`,
+  rosa terciário `#db2777`/`#ec4899` (claro + escuro)
+- [x] Fontes do jogo: `Fredoka` (títulos) + `Lexend` (corpo)
+- [x] Gradiente de assinatura `índigo → roxo → rosa` no nome do painel e no login
+- [x] Cores por modo/missão aplicadas nos badges (Relatórios, Monitoramento,
+  Missões) e na lista de recentes do Dashboard: Letras=âmbar, Super Shift=rosa,
+  Espaço=sky, Acentos=esmeralda, Fluida=índigo, Avaliação=roxo
+- **Critérios de aceite:** painel mantém tema claro por padrão (toggle escuro
+  preservado); cores e fontes refletem a identidade do jogo.
+
+---
+
 ## 6. Navegação
 
 | Rota            | Feature | Componente                    |

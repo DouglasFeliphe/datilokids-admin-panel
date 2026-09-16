@@ -1,8 +1,183 @@
 <header class="page-header">
-  <h1>Relatórios</h1>
-  <p>Desempenho e boletim de avaliações e treinos.</p>
+  <div>
+    <h1>Relatórios</h1>
+    <p>Desempenho e boletim de avaliações e treinos registrados.</p>
+  </div>
 </header>
 
-<mat-card appearance="outlined" class="placeholder-card">
-  <mat-card-content>Em construção — feature F-6.</mat-card-content>
-</mat-card>
+@if (loading()) {
+  <div class="loading-box">
+    <mat-spinner diameter="32" />
+  </div>
+} @else if (loadError()) {
+  <mat-card appearance="outlined" class="error-card">
+    <mat-card-content>
+      <mat-icon color="warn">error</mat-icon>
+      <span>Não foi possível carregar os relatórios.</span>
+      <button mat-stroked-button (click)="load()">Tentar novamente</button>
+    </mat-card-content>
+  </mat-card>
+} @else {
+  <mat-card appearance="outlined" class="filters-card">
+    <mat-card-content>
+      <form [formGroup]="form" class="filters-form">
+        <mat-form-field appearance="outline">
+          <mat-label>Aluno</mat-label>
+          <mat-select formControlName="studentId">
+            <mat-option [value]="null">Todos</mat-option>
+            @for (student of students(); track student.id) {
+              <mat-option [value]="student.id">{{ student.name }}</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Turma</mat-label>
+          <mat-select formControlName="classId">
+            <mat-option [value]="null">Todas</mat-option>
+            @for (classItem of classes(); track classItem.id) {
+              <mat-option [value]="classItem.id">{{ classItem.name }}</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Missão / Modo</mat-label>
+          <mat-select formControlName="mode">
+            <mat-option [value]="null">Todos</mat-option>
+            @for (mode of distinctModes(); track mode) {
+              <mat-option [value]="mode">{{ mode }}</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Tipo de atividade</mat-label>
+          <mat-select formControlName="type">
+            <mat-option [value]="null">Todas</mat-option>
+            <mat-option value="avaliacao">Avaliação</mat-option>
+            <mat-option value="treino">Treino</mat-option>
+          </mat-select>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>De</mat-label>
+          <input matInput type="date" formControlName="from" />
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Até</mat-label>
+          <input matInput type="date" formControlName="to" />
+        </mat-form-field>
+
+        <button
+          mat-stroked-button
+          type="button"
+          (click)="clearFilters()"
+          class="clear-filters"
+        >
+          <mat-icon>filter_alt_off</mat-icon>
+          Limpar filtros
+        </button>
+      </form>
+    </mat-card-content>
+  </mat-card>
+
+  @if (filtered().length > 0) {
+    <div class="metrics-grid">
+      <mat-card appearance="outlined" class="metric-card">
+        <span class="metric-value">{{ metrics().count }}</span>
+        <span class="metric-label">Registros no filtro</span>
+      </mat-card>
+      <mat-card appearance="outlined" class="metric-card">
+        <span class="metric-value">{{ metrics().avgPpm }} <small>PPM</small></span>
+        <span class="metric-label">Velocidade média</span>
+      </mat-card>
+      <mat-card appearance="outlined" class="metric-card">
+        <span class="metric-value">{{ metrics().avgAccuracy }}<small>%</small></span>
+        <span class="metric-label">Precisão média</span>
+      </mat-card>
+      <mat-card appearance="outlined" class="metric-card">
+        <span class="metric-value">{{ metrics().avgGrade }}</span>
+        <span class="metric-label">Nota média</span>
+      </mat-card>
+    </div>
+
+    <mat-card appearance="outlined" class="chart-card">
+      <mat-card-header>
+        <mat-card-title>Evolução</mat-card-title>
+        <mat-card-subtitle>Velocidade (PPM) e precisão (%) dos registros filtrados, em ordem cronológica</mat-card-subtitle>
+      </mat-card-header>
+      <mat-card-content>
+        <div class="chart-legend">
+          <span class="legend-item ppm">Velocidade (PPM)</span>
+          <span class="legend-item acc">Precisão (%)</span>
+        </div>
+        <app-evolution-chart [points]="chartPoints()" />
+      </mat-card-content>
+    </mat-card>
+  }
+
+  <mat-card appearance="outlined" class="table-card">
+    <mat-card-header class="table-header">
+      <mat-card-title>Registros</mat-card-title>
+      <div class="table-actions">
+        <button mat-stroked-button (click)="exportCsv()">
+          <mat-icon>download</mat-icon>
+          Exportar CSV
+        </button>
+        <button mat-stroked-button color="warn" (click)="clearHistory()">
+          <mat-icon>delete_sweep</mat-icon>
+          Limpar histórico
+        </button>
+      </div>
+    </mat-card-header>
+
+    <mat-card-content>
+      @if (filtered().length === 0) {
+        <div class="no-records">Nenhum registro encontrado com os filtros selecionados.</div>
+      } @else {
+        <div class="table-scroll">
+          <table class="reports-table">
+            <thead>
+              <tr>
+                <th>Estudante</th>
+                <th>Turma</th>
+                <th>Modo</th>
+                <th>Tipo</th>
+                <th>Data</th>
+                <th class="numeric">PPM</th>
+                <th class="numeric">Precisão</th>
+                <th class="numeric">Acertos</th>
+                <th class="numeric">Nota</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (item of filtered(); track item.id) {
+                <tr>
+                  <td class="student-name">{{ item.studentName }}</td>
+                  <td>{{ className(item.classId) }}</td>
+                  <td>{{ item.mode }}</td>
+                  <td>
+                    <span class="badge" [class.eval]="item.mode === 'Avaliação'">
+                      {{ item.mode === 'Avaliação' ? 'Avaliação' : 'Treino' }}
+                    </span>
+                  </td>
+                  <td>{{ item.date | date: 'dd/MM/yyyy HH:mm' }}</td>
+                  <td class="numeric ppm">{{ item.ppm }}</td>
+                  <td class="numeric acc">{{ item.accuracy }}%</td>
+                  <td class="numeric">{{ item.hits }}</td>
+                  <td class="numeric">
+                    <span class="grade" [class.good]="gradeValue(item) >= 9" [class.mid]="gradeValue(item) >= 7.5 && gradeValue(item) < 9">
+                      {{ item.grade }}
+                    </span>
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      }
+    </mat-card-content>
+  </mat-card>
+}

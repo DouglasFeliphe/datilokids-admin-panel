@@ -1,8 +1,63 @@
 <header class="page-header">
-  <h1>Missões</h1>
-  <p>Gerencie o conteúdo e a disponibilidade das missões de digitação.</p>
+  <div>
+    <h1>Missões</h1>
+    <p>Gerencie o conteúdo e a disponibilidade das missões do jogo.</p>
+  </div>
 </header>
 
-<mat-card appearance="outlined" class="placeholder-card">
-  <mat-card-content>Em construção — feature F-7.</mat-card-content>
-</mat-card>
+@if (loading()) {
+  <div class="loading-box">
+    <mat-spinner diameter="32" />
+  </div>
+} @else if (loadError()) {
+  <mat-card appearance="outlined" class="error-card">
+    <mat-card-content>
+      <mat-icon color="warn">error</mat-icon>
+      <span>Não foi possível carregar as missões.</span>
+      <button mat-stroked-button (click)="load()">Tentar novamente</button>
+    </mat-card-content>
+  </mat-card>
+} @else if (missions().length === 0) {
+  <mat-card appearance="outlined" class="empty-card">
+    <mat-card-content>
+      <mat-icon>flag</mat-icon>
+      <p>Nenhuma missão cadastrada.</p>
+    </mat-card-content>
+  </mat-card>
+} @else {
+  <div class="missions-list">
+    @for (mission of missions(); track mission.id) {
+      <mat-card appearance="outlined" class="mission-card" [class.disabled]="!mission.enabled">
+        <div class="mission-main">
+          <span class="mission-icon">{{ mission.icon }}</span>
+          <div class="mission-info">
+            <div class="mission-title-row">
+              <h3>{{ mission.name }}</h3>
+              <span class="difficulty-badge">{{ mission.difficulty }}</span>
+            </div>
+            <p class="mission-desc">{{ mission.description }}</p>
+            <span class="mission-items">
+              {{ mission.items.length }} {{ mission.items.length === 1 ? 'item' : 'itens' }} de conteúdo
+            </span>
+          </div>
+        </div>
+
+        <div class="mission-actions">
+          <div class="toggle-wrap">
+            <mat-slide-toggle
+              [checked]="mission.enabled"
+              (change)="toggleEnabled(mission, $event.checked)"
+              [disabled]="saving().has(mission.id)"
+            >
+              {{ mission.enabled ? 'Disponível' : 'Indisponível' }}
+            </mat-slide-toggle>
+          </div>
+          <button mat-stroked-button (click)="editMission(mission)">
+            <mat-icon>edit</mat-icon>
+            Editar conteúdo
+          </button>
+        </div>
+      </mat-card>
+    }
+  </div>
+}

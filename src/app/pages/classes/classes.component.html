@@ -1,8 +1,68 @@
-<header class="page-header">
-  <h1>Turmas</h1>
-  <p>Gerencie as turmas da escola.</p>
+<header class="page-header with-actions">
+  <div>
+    <h1>Turmas</h1>
+    <p>Gerencie as turmas da sua escola.</p>
+  </div>
+  <button mat-flat-button color="primary" (click)="openCreate()">
+    <mat-icon>add</mat-icon>
+    Nova Turma
+  </button>
 </header>
 
-<mat-card appearance="outlined" class="placeholder-card">
-  <mat-card-content>Em construção — feature F-4.</mat-card-content>
-</mat-card>
+@if (loading()) {
+  <div class="loading-box">
+    <mat-spinner diameter="32" />
+  </div>
+} @else if (loadError()) {
+  <mat-card appearance="outlined" class="error-card">
+    <mat-card-content>
+      <mat-icon color="warn">error</mat-icon>
+      <span>Não foi possível carregar as turmas.</span>
+      <button mat-stroked-button (click)="load()">Tentar novamente</button>
+    </mat-card-content>
+  </mat-card>
+} @else if (classes().length === 0) {
+  <mat-card appearance="outlined" class="empty-card">
+    <mat-card-content>
+      <mat-icon>groups</mat-icon>
+      <p>Nenhuma turma cadastrada ainda.</p>
+      <button mat-flat-button color="primary" (click)="openCreate()">
+        Criar primeira turma
+      </button>
+    </mat-card-content>
+  </mat-card>
+} @else {
+  <div class="classes-grid">
+    @for (classItem of classes(); track classItem.id) {
+      <mat-card appearance="outlined" class="class-card">
+        <mat-card-header>
+          <div class="class-icon">
+            <mat-icon>school</mat-icon>
+          </div>
+          <mat-card-title>{{ classItem.name }}</mat-card-title>
+          <mat-card-subtitle>{{ classItem.school || 'Escola não informada' }}</mat-card-subtitle>
+        </mat-card-header>
+
+        <mat-card-content>
+          <div class="class-tags">
+            <span class="tag">{{ classItem.grade }}</span>
+            <span class="tag">{{ classItem.period }}</span>
+          </div>
+          <div class="class-students">
+            <mat-icon>person</mat-icon>
+            <span>{{ studentCount(classItem.id) }} aluno(s)</span>
+          </div>
+        </mat-card-content>
+
+        <mat-card-actions align="end">
+          <button mat-icon-button (click)="openEdit(classItem)" matTooltip="Editar turma">
+            <mat-icon>edit</mat-icon>
+          </button>
+          <button mat-icon-button (click)="deleteClass(classItem)" matTooltip="Excluir turma">
+            <mat-icon>delete</mat-icon>
+          </button>
+        </mat-card-actions>
+      </mat-card>
+    }
+  </div>
+}

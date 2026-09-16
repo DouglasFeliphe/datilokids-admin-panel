@@ -60,7 +60,7 @@ Status ao fim de cada feature é atualizado aqui (`[x]` = concluída, `[~]` = em
 - [x] Projeto Angular 19+ standalone (SCSS, routing) em `admin-panel/`
 - [x] Angular Material integrado com tema claro/escuro
 - [x] `json-server` configurado com `db.json` de seed (script `npm run mock`, porta 3000)
-- [x] Services `HttpClient` com base URL via `environment.ts` + proxy de dev
+- [x] Services `HttpClient` com base URL via `environment.ts` (mock acessado com CORS)
 - [x] Tipos (`interfaces`/`models`) para todos os recursos do contrato
 - [x] Rotas de navegação esqueleto
 - **Critérios de aceite:** `npm start` levanta o painel; `npm run mock` levanta API com

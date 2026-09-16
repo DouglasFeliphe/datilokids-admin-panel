@@ -1,8 +1,105 @@
 <header class="page-header">
-  <h1>Alunos</h1>
-  <p>Gerencie os alunos e acompanhe a evolução individual.</p>
+  <div>
+    <h1>Alunos</h1>
+    <p>Gerencie os alunos e acompanhe a evolução individual.</p>
+  </div>
 </header>
 
-<mat-card appearance="outlined" class="placeholder-card">
-  <mat-card-content>Em construção — feature F-5.</mat-card-content>
-</mat-card>
+<div class="toolbar-row">
+  <div class="filters">
+    <mat-form-field appearance="outline" class="search-field">
+      <mat-label>Buscar aluno</mat-label>
+      <input matInput [formControl]="searchControl" placeholder="Digite o nome..." />
+      <mat-icon matPrefix>search</mat-icon>
+      @if (searchControl.value) {
+        <button mat-icon-button matSuffix (click)="searchControl.setValue('')" aria-label="Limpar busca">
+          <mat-icon>close</mat-icon>
+        </button>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="filter-field">
+      <mat-label>Turma</mat-label>
+      <mat-select [formControl]="classFilterControl">
+        <mat-option [value]="null">Todas</mat-option>
+        @for (classItem of classes(); track classItem.id) {
+          <mat-option [value]="classItem.id">{{ classItem.name }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+  </div>
+
+  <button mat-flat-button color="primary" (click)="openCreate()">
+    <mat-icon>add</mat-icon>
+    Novo Aluno
+  </button>
+</div>
+
+@if (loading()) {
+  <div class="loading-box">
+    <mat-spinner diameter="32" />
+  </div>
+} @else if (loadError()) {
+  <mat-card appearance="outlined" class="error-card">
+    <mat-card-content>
+      <mat-icon color="warn">error</mat-icon>
+      <span>Não foi possível carregar os alunos.</span>
+      <button mat-stroked-button (click)="load()">Tentar novamente</button>
+    </mat-card-content>
+  </mat-card>
+} @else if (filtered().length === 0) {
+  <mat-card appearance="outlined" class="empty-card">
+    <mat-card-content>
+      <mat-icon>person_off</mat-icon>
+      <p>{{ classes().length === 0 ? 'Cadastre uma turma para começar.' : 'Nenhum aluno encontrado com os filtros atuais.' }}</p>
+      <button mat-flat-button color="primary" (click)="openCreate()">Novo Aluno</button>
+    </mat-card-content>
+  </mat-card>
+} @else {
+  <div class="table-card">
+    <table class="students-table">
+      <thead>
+        <tr>
+          <th>Aluno</th>
+          <th>Turma</th>
+          <th>Última atividade</th>
+          <th class="actions-col">Ações</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (student of filtered(); track student.id) {
+          <tr (click)="openDetail(student)" class="clickable">
+            <td>
+              <div class="student-cell">
+                <span class="avatar" [style.background]="student.avatarColor">{{ initial(student) }}</span>
+                <span class="student-name">{{ student.name }}</span>
+              </div>
+            </td>
+            <td>{{ className(student) }}</td>
+            <td>
+              @if (lastActivity(student); as last) {
+                <span class="last-activity">
+                  <strong>{{ last.mode }}</strong>
+                  <span>{{ last.date | date: 'dd/MM/yyyy' }} · {{ last.ppm }} PPM · {{ last.accuracy }}%</span>
+                </span>
+              } @else {
+                <span class="muted">Sem registros</span>
+              }
+            </td>
+            <td class="actions-col" (click)="$event.stopPropagation()">
+              <button mat-icon-button matTooltip="Ver detalhes" (click)="openDetail(student)">
+                <mat-icon>visibility</mat-icon>
+              </button>
+              <button mat-icon-button matTooltip="Editar aluno" (click)="openEdit(student)">
+                <mat-icon>edit</mat-icon>
+              </button>
+              <button mat-icon-button matTooltip="Excluir aluno" (click)="deleteStudent(student)">
+                <mat-icon>delete</mat-icon>
+              </button>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+}

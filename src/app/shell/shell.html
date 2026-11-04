@@ -1,11 +1,6 @@
 <div class="shell-container">
   <mat-sidenav-container class="shell-sidenav-container">
-    <mat-sidenav
-      [opened]="drawerOpened()"
-      mode="side"
-      class="shell-sidenav"
-      fixedInViewport
-    >
+    <mat-sidenav [opened]="drawerOpened()" mode="side" class="shell-sidenav" fixedInViewport>
       <div class="brand">
         <span class="brand-mark">⌨️</span>
         <div class="brand-text">
@@ -39,16 +34,19 @@
         <span class="page-title">{{ pageTitle() }}</span>
         <span class="toolbar-spacer"></span>
         @if (authService.currentUser(); as user) {
+          <button
+            mat-icon-button
+            (click)="themeService.toggle()"
+            [attr.aria-label]="themeService.isDark() ? 'Ativar tema claro' : 'Ativar tema escuro'"
+            [title]="themeService.isDark() ? 'Tema claro' : 'Tema escuro'"
+          >
+            <mat-icon>{{ themeService.isDark() ? 'light_mode' : 'dark_mode' }}</mat-icon>
+          </button>
           <div class="user-chip">
             <mat-icon>account_circle</mat-icon>
             <span>{{ user.name }}</span>
           </div>
-          <button
-            mat-icon-button
-            (click)="logout()"
-            aria-label="Sair do painel"
-            title="Sair"
-          >
+          <button mat-icon-button (click)="logout()" aria-label="Sair do painel" title="Sair">
             <mat-icon>logout</mat-icon>
           </button>
         }

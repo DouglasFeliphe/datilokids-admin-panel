@@ -115,11 +115,7 @@
 .bar-fill {
   width: 100%;
   border-radius: 8px 8px 0 0;
-  background: linear-gradient(
-    180deg,
-    var(--mat-sys-tertiary),
-    var(--mat-sys-primary)
-  );
+  background: var(--mat-sys-primary);
   transition: height 0.4s ease;
 }
 

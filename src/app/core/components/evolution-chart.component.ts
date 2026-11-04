@@ -78,17 +78,17 @@ export class EvolutionChartComponent {
       accPoints.push(`${cx},${cyAcc}`);
 
       ppmDots += `
-        <circle cx="${cx}" cy="${cyPpm}" r="4.5" fill="#f59e0b" stroke="#0f172a" stroke-width="1.5">
+        <circle cx="${cx}" cy="${cyPpm}" r="4.5" fill="#4f46e5" stroke="#0f172a" stroke-width="1.5">
           <title>${point.label} — ${point.ppm} PPM</title>
         </circle>
-        <text x="${cx}" y="${cyPpm - 8}" fill="#f59e0b" font-size="8.5" font-weight="bold" text-anchor="middle">${point.ppm}</text>
+        <text x="${cx}" y="${cyPpm - 8}" fill="#4f46e5" font-size="8.5" font-weight="bold" text-anchor="middle">${point.ppm}</text>
       `;
 
       accDots += `
-        <circle cx="${cx}" cy="${cyAcc}" r="4.5" fill="#10b981" stroke="#0f172a" stroke-width="1.5">
+        <circle cx="${cx}" cy="${cyAcc}" r="4.5" fill="#ec4899" stroke="#0f172a" stroke-width="1.5">
           <title>${point.label} — ${point.accuracy}%</title>
         </circle>
-        <text x="${cx}" y="${cyAcc + 13}" fill="#10b981" font-size="8.5" font-weight="bold" text-anchor="middle">${point.accuracy}%</text>
+        <text x="${cx}" y="${cyAcc + 13}" fill="#ec4899" font-size="8.5" font-weight="bold" text-anchor="middle">${point.accuracy}%</text>
       `;
 
       xLabels += `
@@ -99,8 +99,8 @@ export class EvolutionChartComponent {
     const lines =
       data.length > 1
         ? `
-          <path d="M ${ppmPoints.join(' L ')}" fill="none" stroke="#f59e0b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
-          <path d="M ${accPoints.join(' L ')}" fill="none" stroke="#10b981" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
+          <path d="M ${ppmPoints.join(' L ')}" fill="none" stroke="#4f46e5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
+          <path d="M ${accPoints.join(' L ')}" fill="none" stroke="#ec4899" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
         `
         : '';
 
@@ -108,9 +108,9 @@ export class EvolutionChartComponent {
       <svg viewBox="0 0 ${width} ${height}" class="select-none">
         <line x1="${padX}" y1="${padY}" x2="${width - padX}" y2="${padY}" stroke="currentColor" opacity="0.15" stroke-dasharray="3" stroke-width="0.8"/>
         <line x1="${padX}" y1="${height - padY}" x2="${width - padX}" y2="${height - padY}" stroke="currentColor" opacity="0.2" stroke-width="0.8"/>
-        <text x="${padX - 10}" y="${padY + 3}" fill="#f59e0b" font-size="8" font-weight="bold" text-anchor="end">${maxPpm} PPM</text>
+        <text x="${padX - 10}" y="${padY + 3}" fill="#4f46e5" font-size="8" font-weight="bold" text-anchor="end">${maxPpm} PPM</text>
         <text x="${padX - 10}" y="${height - padY + 3}" fill="currentColor" opacity="0.6" font-size="8" text-anchor="end">0</text>
-        <text x="${width - padX + 10}" y="${padY + 3}" fill="#10b981" font-size="8" font-weight="bold" text-anchor="start">100%</text>
+        <text x="${width - padX + 10}" y="${padY + 3}" fill="#ec4899" font-size="8" font-weight="bold" text-anchor="start">100%</text>
         ${lines}
         ${ppmDots}
         ${accDots}

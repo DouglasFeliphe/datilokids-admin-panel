@@ -53,6 +53,23 @@ html:not(.dark-theme) {
   --mat-sys-on-tertiary: #ffffff;
   --mat-sys-tertiary-container: #fce7f3;
   --mat-sys-on-tertiary-container: #831843;
+
+  // Superfícies com leve matiz índigo (removem o cinza "quente" do neutro padrão)
+  --mat-sys-surface: #f7f7fd;
+  --mat-sys-surface-dim: #dcdef2;
+  --mat-sys-surface-bright: #fbfbfe;
+  --mat-sys-surface-container-lowest: #ffffff;
+  --mat-sys-surface-container-low: #f0f1fa;
+  --mat-sys-surface-container: #e9eaf6;
+  --mat-sys-surface-container-high: #e3e5f0;
+  --mat-sys-surface-container-highest: #dddfea;
+  --mat-sys-on-surface: #1a1b22;
+  --mat-sys-on-surface-variant: #44465c;
+  --mat-sys-outline: #747693;
+  --mat-sys-outline-variant: #c4c6dc;
+
+  // Fundo da área de conteúdo do painel (cor sólida da identidade do jogo)
+  --dk-app-bg: #f4f5fd;
 }
 
 html.dark-theme {
@@ -70,6 +87,22 @@ html.dark-theme {
   --mat-sys-on-tertiary: #4a0b2d;
   --mat-sys-tertiary-container: #831843;
   --mat-sys-on-tertiary-container: #fce7f3;
+
+  // Superfícies escuras azuladas (slate do jogo + leve matiz índigo)
+  --mat-sys-surface: #13141e;
+  --mat-sys-surface-dim: #0f1019;
+  --mat-sys-surface-bright: #353640;
+  --mat-sys-surface-container-lowest: #0a0b13;
+  --mat-sys-surface-container-low: #171821;
+  --mat-sys-surface-container: #1b1c26;
+  --mat-sys-surface-container-high: #262733;
+  --mat-sys-surface-container-highest: #31323f;
+  --mat-sys-on-surface: #e4e2ec;
+  --mat-sys-on-surface-variant: #c6c5d4;
+  --mat-sys-outline: #9091a1;
+  --mat-sys-outline-variant: #434453;
+
+  --dk-app-bg: #0f172a;
 }
 
 // ---------------------------------------------------------------------------

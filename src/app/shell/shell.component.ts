@@ -6,6 +6,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatListModule } from '@angular/material/list';
 import { MatIconModule } from '@angular/material/icon';
 import { AuthService } from '../services/auth.service';
+import { ThemeService } from '../services/theme.service';
 import { filter } from 'rxjs';
 
 interface NavItem {
@@ -31,6 +32,7 @@ interface NavItem {
 })
 export class ShellComponent {
   protected readonly authService = inject(AuthService);
+  protected readonly themeService = inject(ThemeService);
   private readonly router = inject(Router);
 
   protected readonly navItems: NavItem[] = [

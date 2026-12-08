@@ -1,16 +1,17 @@
 import { Component, inject, signal } from '@angular/core';
 import { DatePipe } from '@angular/common';
-import { forkJoin } from 'rxjs';
+import { catchError, forkJoin, of } from 'rxjs';
 import { MatCardModule } from '@angular/material/card';
 import { MatIconModule } from '@angular/material/icon';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatButtonModule } from '@angular/material/button';
 import { MatListModule } from '@angular/material/list';
 import { AssessmentsService } from '../../services/assessments.service';
+import { DashboardService } from '../../services/dashboard.service';
 import { SessionsService } from '../../services/sessions.service';
 import { StudentsService } from '../../services/students.service';
 import { modeColor } from '../../core/utils/mode-colors';
-import type { Assessment } from '../../models';
+import type { Assessment, Dashboard, Session, Student } from '../../models';
 
 interface Kpis {
   activeNow: number;
@@ -41,6 +42,7 @@ export class DashboardComponent {
   private readonly studentsService = inject(StudentsService);
   private readonly assessmentsService = inject(AssessmentsService);
   private readonly sessionsService = inject(SessionsService);
+  private readonly dashboardService = inject(DashboardService);
 
   protected readonly loading = signal(true);
   protected readonly loadError = signal(false);
@@ -68,46 +70,16 @@ export class DashboardComponent {
     this.loadError.set(false);
 
     forkJoin({
-      students: this.studentsService.list(),
-      assessments: this.assessmentsService.list(),
-      sessions: this.sessionsService.list(),
+      dashboard: this.dashboardService.getDashboard().pipe(catchError(() => of(null))),
+      students: this.studentsService.list().pipe(catchError(() => of([]))),
+      assessments: this.assessmentsService.list().pipe(catchError(() => of([]))),
+      sessions: this.sessionsService.list().pipe(catchError(() => of([]))),
     }).subscribe({
-      next: ({ students, assessments, sessions }) => {
-        const sorted = [...assessments].sort(
-          (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime(),
-        );
-        const last30 = sorted.slice(0, 30);
-        const avgPpm = last30.length
-          ? Math.round(last30.reduce((sum, a) => sum + a.ppm, 0) / last30.length)
-          : 0;
-        const avgAccuracy = last30.length
-          ? Math.round(
-              last30.reduce((sum, a) => sum + a.accuracy, 0) / last30.length,
-            )
-          : 0;
-
-        this.kpis.set({
-          activeNow: sessions.filter((s) => s.status === 'active').length,
-          students: students.length,
-          avgPpm,
-          avgAccuracy,
-        });
-
-        this.weekBars.set(this.buildWeekBars(sorted));
-        this.recent.set(sorted.slice(0, 6));
-
-        const latest = sorted[0];
-        if (latest) {
-          const grade = this.gradeValue(latest);
-          const medal =
-            grade >= 9
-              ? { emoji: '🥇', title: 'Medalha de Ouro', subtitle: `${latest.studentName} — Nota ${latest.grade}` }
-              : grade >= 7.5
-                ? { emoji: '🥈', title: 'Medalha de Prata', subtitle: `${latest.studentName} — Nota ${latest.grade}` }
-                : { emoji: '🥉', title: 'Medalha de Bronze', subtitle: `${latest.studentName} — Nota ${latest.grade}` };
-          this.latestMedal.set(medal);
+      next: ({ dashboard, students, assessments, sessions }) => {
+        if (dashboard) {
+          this.applyDashboard(dashboard);
         } else {
-          this.latestMedal.set(null);
+          this.applyAggregatedStats(students, assessments, sessions);
         }
 
         this.loading.set(false);
@@ -117,6 +89,73 @@ export class DashboardComponent {
         this.loadError.set(true);
       },
     });
+  }
+
+  private applyDashboard(dashboard: Dashboard): void {
+    this.kpis.set({
+      activeNow: dashboard.activeNow,
+      students: dashboard.students,
+      avgPpm: dashboard.avgPpm,
+      avgAccuracy: dashboard.avgAccuracy,
+    });
+
+    this.weekBars.set(dashboard.weekBars ?? []);
+    this.recent.set(dashboard.recent ?? []);
+    this.latestMedal.set(dashboard.latestMedal ?? null);
+  }
+
+  private applyAggregatedStats(
+    students: Student[],
+    assessments: Assessment[],
+    sessions: Session[],
+  ): void {
+    const sorted = [...assessments].sort(
+      (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime(),
+    );
+    const last30 = sorted.slice(0, 30);
+    const avgPpm = last30.length
+      ? Math.round(last30.reduce((sum, a) => sum + a.ppm, 0) / last30.length)
+      : 0;
+    const avgAccuracy = last30.length
+      ? Math.round(last30.reduce((sum, a) => sum + a.accuracy, 0) / last30.length)
+      : 0;
+
+    this.kpis.set({
+      activeNow: sessions.filter((s) => s.status === 'active').length,
+      students: students.length,
+      avgPpm,
+      avgAccuracy,
+    });
+
+    this.weekBars.set(this.buildWeekBars(sorted));
+    this.recent.set(sorted.slice(0, 6));
+
+    const latest = sorted[0];
+    if (latest) {
+      const grade = this.gradeValue(latest);
+      const medal =
+        grade >= 9
+          ? {
+              emoji: '🥇',
+              title: 'Medalha de Ouro',
+              subtitle: `${latest.studentName} — Nota ${latest.grade}`,
+            }
+          : grade >= 7.5
+            ? {
+                emoji: '🥈',
+                title: 'Medalha de Prata',
+                subtitle: `${latest.studentName} — Nota ${latest.grade}`,
+              }
+            : {
+                emoji: '🥉',
+                title: 'Medalha de Bronze',
+                subtitle: `${latest.studentName} — Nota ${latest.grade}`,
+              };
+
+      this.latestMedal.set(medal);
+    } else {
+      this.latestMedal.set(null);
+    }
   }
 
   protected barPercent(count: number): number {

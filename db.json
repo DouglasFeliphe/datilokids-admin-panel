@@ -366,7 +366,32 @@
       "enabled": true,
       "order": 1,
       "difficulty": "Fácil",
-      "items": ["a", "e", "i", "o", "u", "b", "c", "d", "f", "g", "h", "j", "k", "l", "m", "n", "p", "q", "r", "s", "t", "v", "x", "z"]
+      "items": [
+        "a",
+        "e",
+        "i",
+        "o",
+        "u",
+        "b",
+        "c",
+        "d",
+        "f",
+        "g",
+        "h",
+        "j",
+        "k",
+        "l",
+        "m",
+        "n",
+        "p",
+        "q",
+        "r",
+        "s",
+        "t",
+        "v",
+        "x",
+        "z"
+      ]
     },
     {
       "id": 2,
@@ -388,7 +413,16 @@
       "enabled": true,
       "order": 3,
       "difficulty": "Médio",
-      "items": ["sol azul", "lua cheia", "casa linda", "gato fofo", "rio doce", "mar calmo", "bolo bom", "livro novo"]
+      "items": [
+        "sol azul",
+        "lua cheia",
+        "casa linda",
+        "gato fofo",
+        "rio doce",
+        "mar calmo",
+        "bolo bom",
+        "livro novo"
+      ]
     },
     {
       "id": 4,
@@ -399,7 +433,20 @@
       "enabled": true,
       "order": 4,
       "difficulty": "Difícil",
-      "items": ["café", "pássaro", "avó", "maçã", "pão", "árvore", "mãe", "chá", "irmão", "balão", "útil", "bebê"]
+      "items": [
+        "café",
+        "pássaro",
+        "avó",
+        "maçã",
+        "pão",
+        "árvore",
+        "mãe",
+        "chá",
+        "irmão",
+        "balão",
+        "útil",
+        "bebê"
+      ]
     },
     {
       "id": 5,
@@ -466,5 +513,80 @@
       "institutionName": "Escola Municipal Estrela do Saber",
       "allowRegisterScreens": true
     }
-  ]
+  ],
+  "dashboard": {
+    "id": 1,
+    "activeNow": 2,
+    "students": 9,
+    "avgPpm": 22,
+    "avgAccuracy": 91,
+    "weekBars": [
+      { "label": "10/09", "count": 2 },
+      { "label": "11/09", "count": 1 },
+      { "label": "12/09", "count": 2 },
+      { "label": "13/09", "count": 1 },
+      { "label": "14/09", "count": 3 },
+      { "label": "15/09", "count": 4 },
+      { "label": "16/09", "count": 5 }
+    ],
+    "recent": [
+      {
+        "id": 13,
+        "studentId": 7,
+        "studentName": "Gabriela Ramos",
+        "classId": 3,
+        "date": "2026-09-16T08:50:00.000Z",
+        "mode": "Avaliação",
+        "ppm": 35,
+        "accuracy": 99,
+        "grade": "10.0",
+        "hits": 62,
+        "attempts": 63
+      },
+      {
+        "id": 1,
+        "studentId": 1,
+        "studentName": "Ana Beatriz",
+        "classId": 1,
+        "date": "2026-09-14T10:20:00.000Z",
+        "mode": "Avaliação",
+        "ppm": 22,
+        "accuracy": 96,
+        "grade": "9.0",
+        "hits": 48,
+        "attempts": 50
+      },
+      {
+        "id": 9,
+        "studentId": 5,
+        "studentName": "Emilly Costa",
+        "classId": 2,
+        "date": "2026-09-15T15:40:00.000Z",
+        "mode": "Avaliação",
+        "ppm": 28,
+        "accuracy": 97,
+        "grade": "9.4",
+        "hits": 54,
+        "attempts": 56
+      },
+      {
+        "id": 3,
+        "studentId": 2,
+        "studentName": "Breno Rocha",
+        "classId": 1,
+        "date": "2026-09-15T08:45:00.000Z",
+        "mode": "Avaliação",
+        "ppm": 15,
+        "accuracy": 88,
+        "grade": "7.3",
+        "hits": 30,
+        "attempts": 34
+      }
+    ],
+    "latestMedal": {
+      "emoji": "🥇",
+      "title": "Medalha de Ouro",
+      "subtitle": "Gabriela Ramos — Nota 10.0"
+    }
+  }
 }

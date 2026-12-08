@@ -12,7 +12,12 @@
       <input matInput [formControl]="searchControl" placeholder="Digite o nome..." />
       <mat-icon matPrefix>search</mat-icon>
       @if (searchControl.value) {
-        <button mat-icon-button matSuffix (click)="searchControl.setValue('')" aria-label="Limpar busca">
+        <button
+          mat-icon-button
+          matSuffix
+          (click)="searchControl.setValue('')"
+          aria-label="Limpar busca"
+        >
           <mat-icon>close</mat-icon>
         </button>
       }
@@ -51,7 +56,13 @@
   <mat-card appearance="outlined" class="empty-card">
     <mat-card-content>
       <mat-icon>person_off</mat-icon>
-      <p>{{ classes().length === 0 ? 'Cadastre uma turma para começar.' : 'Nenhum aluno encontrado com os filtros atuais.' }}</p>
+      <p>
+        {{
+          classes().length === 0
+            ? 'Cadastre uma turma para começar.'
+            : 'Nenhum aluno encontrado com os filtros atuais.'
+        }}
+      </p>
       <button mat-flat-button color="primary" (click)="openCreate()">Novo Aluno</button>
     </mat-card-content>
   </mat-card>
@@ -71,7 +82,9 @@
           <tr (click)="openDetail(student)" class="clickable">
             <td>
               <div class="student-cell">
-                <span class="avatar" [style.background]="student.avatarColor">{{ initial(student) }}</span>
+                <span class="avatar" [style.background]="student.avatarColor">{{
+                  initial(student)
+                }}</span>
                 <span class="student-name">{{ student.name }}</span>
               </div>
             </td>
@@ -80,7 +93,10 @@
               @if (lastActivity(student); as last) {
                 <span class="last-activity">
                   <strong>{{ last.mode }}</strong>
-                  <span>{{ last.date | date: 'dd/MM/yyyy' }} · {{ last.ppm }} PPM · {{ last.accuracy }}%</span>
+                  <span
+                    >{{ last.date | date: 'dd/MM/yyyy' }} · {{ last.ppm }} PPM ·
+                    {{ last.accuracy }}%</span
+                  >
                 </span>
               } @else {
                 <span class="muted">Sem registros</span>

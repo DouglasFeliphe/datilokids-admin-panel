@@ -3,9 +3,16 @@
   "version": "0.0.0",
   "scripts": {
     "ng": "ng",
+    "set-env": "node scripts/set-env.mjs",
+    "prestart": "node scripts/set-env.mjs --target=mock",
     "start": "ng serve",
+    "start:mock": "node scripts/set-env.mjs --target=mock && ng serve",
+    "start:dev": "node scripts/set-env.mjs --target=dev && ng serve",
     "mock": "json-server --watch db.json --port 3000",
+    "prebuild": "node scripts/set-env.mjs --target=mock",
     "build": "ng build",
+    "build:dev": "node scripts/set-env.mjs --target=dev && ng build",
+    "prewatch": "node scripts/set-env.mjs --target=mock",
     "watch": "ng build --watch --configuration development",
     "test": "ng test"
   },
